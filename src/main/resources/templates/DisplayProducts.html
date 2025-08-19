@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Catalog</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css">
+    <style>
+        .header-title {
+            min-height: 100px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        h2 {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .header-divider {
+            height: 25px;
+            width: 100%;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="d-flex flex-column min-vh-100">
+        <header class="header">
+            <div class="d-flex justify-content-center align-items-center text-center header-title">
+                <h1>Product Catalog System</h1>
+            </div>
+            <div class="header-divider bg-primary bg-opacity-75"></div>
+        </header>
+        <main class="d-flex flex-fill flex-column">
+            
+            <div class="d-flex flex-column flex-fill">
+                <div class="container">
+                    <a href="./" class="my-3 small">Home</a>
+                    <table id="productTable" class="display">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Price</th>
+                                <th>Category</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+    crossorigin="anonymous"></script>
+    <script src="https://cdn.datatables.net/1.13.5/js/jquery.dataTables.min.js"></script>
+   
+
+        <script>
+            $(document).ready(function () {
+                $.ajax({
+                    url: 'display-all',
+                    method: 'GET',
+                    success: function (data) {
+                        var tableBody = '';
+                        data.forEach(function (product) {
+                            tableBody += `
+                                <tr>
+                                    <td>${product.id}</td>
+                                    <td>${product.name}</td>
+                                    <td>${product.price}</td>
+                                    <td>${product.category}</td>
+                                </tr>
+                            `;
+                        });
+                        $('#productTable tbody').html(tableBody);
+                        $('#productTable').DataTable();
+                    },
+                    error: function () {
+                        alert("Failed to fetch products.");
+                    }
+                });
+            });
+        </script>
+</body>
+
+</html>
